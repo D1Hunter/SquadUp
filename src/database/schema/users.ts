@@ -14,10 +14,7 @@ export const users = pgTable('users', {
     password: varchar('password', {
         length: 255,
     }).notNull(),
-
-    avatarUrl: varchar('avatar_url', {
-        length: 255,
-    }),
+    
 
     createdAt: timestamp('created_at', {
         withTimezone: true,
@@ -27,3 +24,5 @@ export const users = pgTable('users', {
         withTimezone: true,
     }).defaultNow().notNull(),
 });
+
+export type User = typeof users.$inferSelect;

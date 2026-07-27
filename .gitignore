@@ -16,3 +16,6 @@
 .env.test
 .env.prod
 .env.local
+
+# Drizzle ORM
+/drizzle
