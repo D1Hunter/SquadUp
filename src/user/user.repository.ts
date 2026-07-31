@@ -17,14 +17,24 @@ export class UserRepository implements IUserRepository{
     const [createdUser] = await this.db.insert(schema.users).values(dto).returning();
     return createdUser;
   }
+
   async findOneById(id: string): Promise<User | null> {
     const users = await this.db.select().from(schema.users).where(eq(schema.users.id, id));
+    return users[0] ?? null;
+  }
+
+  async findOneByEmail(email: string): Promise<User | null> {
+    const users = await this.db
+    .select()
+    .from(schema.users)
+    .where(eq(schema.users.email,email));
     return users[0] ?? null;
   }
 
   async findMany(limit: number = 10, offset: number = 0): Promise<User[]> {
     return this.db.select().from(schema.users).limit(limit).offset(offset);
   }
+  
   async update(id: string, dto: User): Promise<User> {
     const [updatedUser] = await this.db
       .update(schema.users)
