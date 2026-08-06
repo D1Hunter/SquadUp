@@ -6,18 +6,18 @@ class RegisterUserMapper {
     fromFrontToController(dto: RegisterUserDto): RegisterUserDto {
         return {
             username: dto.username,
-            email:dto.email,
+            email: dto.email,
             password: dto.password
         }
     }
-    fromControllerToFront(dto:User,token:string){
+    fromControllerToFront(dto: User, accessToken: string, refreshToken: string) {
         return {
-            user:{
+            user: {
                 id: dto.id,
-                email:dto.email
-                
+                email: dto.email
             },
-            token:token
+            accessToken: accessToken,
+            refreshToken: refreshToken
         }
     }
 }

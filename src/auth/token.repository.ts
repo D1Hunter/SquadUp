@@ -3,10 +3,10 @@ import { NeonDatabase } from "drizzle-orm/neon-serverless";
 import { DRIZZLE } from "../database/database.module";
 import { CreateToken, Token, tokens } from "../database/schema";
 import { eq } from "drizzle-orm";
-import { TokenPayload } from "./interfaces/token-payload.interface";
+import { ITokenRepository } from "./interfaces/token.repository.interface";
 
 @Injectable()
-export class TokenRepository {
+export class TokenRepository implements ITokenRepository {
     constructor(
         @Inject(DRIZZLE)
         private readonly db: NeonDatabase,
@@ -35,12 +35,12 @@ export class TokenRepository {
     async findOneByUserId(
         userId: string,
     ): Promise<Token | null> {
-        const [token] = await this.db
+        const token = await this.db
             .select()
             .from(tokens)
             .where(eq(tokens.userId, userId));
 
-        return token ?? null;
+        return token[0] ?? null;
     }
 
     async update(
