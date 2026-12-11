@@ -22,4 +22,8 @@ export default () => ({
       process.env.GOOGLE_CALLBACK_URL ??
       'http://localhost:3000/auth/google/callback',
   },
+  storage: {
+    uploadDir: process.env.UPLOAD_DIR ?? 'uploads',
+    publicUrlPrefix: process.env.UPLOAD_PUBLIC_PREFIX ?? '/uploads',
+  },
 });
