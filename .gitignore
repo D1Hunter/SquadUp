@@ -1,0 +1,29 @@
+# compiled output
+dist/
+node_modules/
+build/
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# dotenv environment variable files
+.env
+.env.dev
+.env.test
+.env.prod
+.env.local
+!.env.example
+
+# Local dev uploads
+uploads/
+
+# Drizzle ORM
+server/drizzle/
+
+# Local planning & agent docs
+PLAN.md
+AGENTS.md
