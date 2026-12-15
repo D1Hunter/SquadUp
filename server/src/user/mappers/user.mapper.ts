@@ -4,8 +4,8 @@ import {
   UserResponseDto,
 } from '../dto/user-response.dto';
 
-class UserMapper {
-  fromControllerToFront(user: User): UserResponseDto {
+export class UserMapper {
+  static toPrivateProfile(user: User): UserResponseDto {
     return {
       id: user.id,
       username: user.username,
@@ -17,7 +17,7 @@ class UserMapper {
     };
   }
 
-  toPublicProfile(user: User): PublicUserResponseDto {
+  static toPublicProfile(user: User): PublicUserResponseDto {
     return {
       id: user.id,
       username: user.username,
@@ -27,5 +27,3 @@ class UserMapper {
     };
   }
 }
-
-export const userMapper = new UserMapper();

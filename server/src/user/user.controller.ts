@@ -18,13 +18,13 @@ export class UserController {
 
   @Get('me')
   @UseGuards(JwtAccessGuard)
-  async getMe(@CurrentUser('userId') userId: string) {
-    return this.userService.getMe(userId);
+  async getMyProfile(@CurrentUser('userId') userId: string) {
+    return this.userService.getPrivateProfile(userId);
   }
 
   @Patch('me')
   @UseGuards(JwtAccessGuard)
-  async updateMe(
+  async updateMyProfile(
     @CurrentUser('userId') userId: string,
     @Body() dto: UpdateProfileDto,
   ) {
