@@ -12,10 +12,9 @@ import {
 import { ConfigService } from '@nestjs/config';
 import type { Request, Response } from 'express';
 import { RegisterUserDto } from './dto/register-user.dto';
-import { registerUserMapper } from './mapper/register-user.mapper';
 import { AuthService } from './auth.service';
 import { LoginUserDto } from './dto/login-user.dto';
-import { loginUserMapper } from './mapper/login-user.mapper';
+import { AuthMapper } from './mappers/auth.mapper';
 import { JwtRefreshGuard } from './guards/jwt-refresh-auth.guard';
 import { JwtAccessGuard } from './guards/jwt-access-auth.guard';
 import { GoogleAuthGuard } from './guards/google-auth.guard';
@@ -32,27 +31,17 @@ export class AuthController {
   @Post('register')
   @HttpCode(HttpStatus.CREATED)
   async register(@Body() dto: RegisterUserDto) {
-    dto = registerUserMapper.fromFrontToController(dto);
     const { user, accessToken, refreshToken } =
       await this.authService.register(dto);
-    return registerUserMapper.fromControllerToFront(
-      user,
-      accessToken,
-      refreshToken,
-    );
+    return AuthMapper.toAuthResponse(user, accessToken, refreshToken);
   }
 
   @Post('login')
   @HttpCode(HttpStatus.OK)
   async login(@Body() dto: LoginUserDto) {
-    dto = loginUserMapper.fromFrontToController(dto);
     const { user, accessToken, refreshToken } =
       await this.authService.login(dto);
-    return loginUserMapper.fromControllerToFront(
-      user,
-      accessToken,
-      refreshToken,
-    );
+    return AuthMapper.toAuthResponse(user, accessToken, refreshToken);
   }
 
   @Get('google')
@@ -89,7 +78,7 @@ export class AuthController {
       accessToken: aToken,
       refreshToken: rToken,
     } = await this.authService.refresh(userId, refreshToken);
-    return loginUserMapper.fromControllerToFront(user, aToken, rToken);
+    return AuthMapper.toAuthResponse(user, aToken, rToken);
   }
 
   @Post('logout')

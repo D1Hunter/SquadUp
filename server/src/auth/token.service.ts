@@ -88,7 +88,6 @@ export class TokenService {
     console.log(userId);
     const token = await this.tokenRepository.findOneByUserId(userId);
 
-
     if (!token) {
       return;
     }
