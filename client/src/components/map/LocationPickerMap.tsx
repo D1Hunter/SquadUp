@@ -1,11 +1,8 @@
 import { useEffect, useRef } from 'react';
 import maplibregl from 'maplibre-gl';
 import { LocateFixed } from 'lucide-react';
-import {
-  DEFAULT_MAP_CENTER,
-  DEFAULT_MAP_ZOOM,
-  getOptimizedMapOptions,
-} from '../../constants/categories';
+import { DEFAULT_MAP_CENTER, DEFAULT_MAP_ZOOM } from '../../constants/map';
+import { getOptimizedMapOptions } from '../../utils/map';
 import { createCircleGeoJSON, generateApproxOffset } from '../../utils/geo';
 
 interface LocationPickerMapProps {

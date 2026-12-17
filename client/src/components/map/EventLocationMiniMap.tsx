@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import maplibregl from 'maplibre-gl';
-import { getOptimizedMapOptions } from '../../constants/categories';
+import { getOptimizedMapOptions } from '../../utils/map';
 import type { EventItem } from '../../types';
 import { createCircleGeoJSON } from '../../utils/geo';
 

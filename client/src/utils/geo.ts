@@ -1,3 +1,5 @@
+import type { Feature, Polygon } from 'geojson';
+
 /**
  * Generates a GeoJSON Polygon approximating a circle on Earth's surface
  * for rendering an approximate location zone in MapLibre GL JS.
@@ -7,7 +9,7 @@ export function createCircleGeoJSON(
   lng: number,
   radiusMeters: number,
   points = 64,
-): GeoJSON.Feature<GeoJSON.Polygon> {
+): Feature<Polygon> {
   const coords: [number, number][] = [];
   const earthRadius = 6378137;
   const latRad = (lat * Math.PI) / 180;

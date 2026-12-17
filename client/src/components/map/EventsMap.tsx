@@ -1,12 +1,9 @@
 import { useEffect, useRef } from 'react';
 import maplibregl from 'maplibre-gl';
 import { LocateFixed } from 'lucide-react';
-import {
-  CATEGORY_MAP,
-  DEFAULT_MAP_CENTER,
-  DEFAULT_MAP_ZOOM,
-  getOptimizedMapOptions,
-} from '../../constants/categories';
+import { CATEGORY_MAP } from '../../constants/categories';
+import { DEFAULT_MAP_CENTER, DEFAULT_MAP_ZOOM } from '../../constants/map';
+import { getOptimizedMapOptions } from '../../utils/map';
 import type { EventItem } from '../../types';
 import { createCircleGeoJSON } from '../../utils/geo';
 
