@@ -30,6 +30,20 @@ const EventFormPage = lazy(() =>
 const MyEventsPage = lazy(() =>
   import('./pages/MyEventsPage').then((m) => ({ default: m.MyEventsPage })),
 );
+const GroupsPage = lazy(() =>
+  import('./pages/GroupsPage').then((m) => ({ default: m.GroupsPage })),
+);
+const GroupDetailPage = lazy(() =>
+  import('./pages/GroupDetailPage').then((m) => ({
+    default: m.GroupDetailPage,
+  })),
+);
+const InvitePage = lazy(() =>
+  import('./pages/InvitePage').then((m) => ({ default: m.InvitePage })),
+);
+const ProfilePage = lazy(() =>
+  import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })),
+);
 
 function PageFallback() {
   return (
@@ -51,6 +65,7 @@ export function App() {
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               <Route path="/auth/callback" element={<AuthCallbackPage />} />
+              <Route path="/invite/:code" element={<InvitePage />} />
 
               <Route
                 path="/events/my"
@@ -77,6 +92,31 @@ export function App() {
                 }
               />
               <Route path="/events/:id" element={<EventDetailPage />} />
+
+              <Route
+                path="/groups"
+                element={
+                  <ProtectedRoute>
+                    <GroupsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/groups/:id"
+                element={
+                  <ProtectedRoute>
+                    <GroupDetailPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute>
+                    <ProfilePage />
+                  </ProtectedRoute>
+                }
+              />
 
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

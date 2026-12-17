@@ -1,5 +1,5 @@
 import { useEffect, useState, type ChangeEvent, type SubmitEvent } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowLeft,
@@ -30,6 +30,8 @@ function getDefaultStartsAt(): string {
 
 export function EventFormPage() {
   const { id } = useParams<{ id: string }>();
+  const [searchParams] = useSearchParams();
+  const preselectedGroupId = searchParams.get('groupId');
   const isEditMode = Boolean(id);
   const navigate = useNavigate();
 
@@ -78,6 +80,14 @@ export function EventFormPage() {
             g.myRole === 'admin',
         );
         setGroups(allowedGroups);
+
+        if (!isEditMode && preselectedGroupId) {
+          const match = allowedGroups.find((g) => g.id === preselectedGroupId);
+          if (match) {
+            setVisibility('group');
+            setGroupId(match.id);
+          }
+        }
 
         if (isEditMode && id) {
           const ev = await eventsApi.getEventById(id);

@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { User } from 'lucide-react';
 import { resolveMediaUrl } from '../../utils/geo';
 
 interface UserAvatarProps {
   avatarUrl?: string | null;
   username?: string;
-  size?: 'xs' | 'sm' | 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   className?: string;
 }
 
@@ -14,6 +14,7 @@ const SIZE_CLASSES: Record<NonNullable<UserAvatarProps['size']>, { box: string; 
   sm: { box: 'h-6 w-6', icon: 'h-3.5 w-3.5' },
   md: { box: 'h-8 w-8', icon: 'h-4 w-4' },
   lg: { box: 'h-12 w-12', icon: 'h-6 w-6' },
+  xl: { box: 'h-20 w-20', icon: 'h-9 w-9' },
 };
 
 export function UserAvatar({
@@ -25,6 +26,10 @@ export function UserAvatar({
   const [imgError, setImgError] = useState(false);
   const src = resolveMediaUrl(avatarUrl);
   const { box, icon } = SIZE_CLASSES[size];
+
+  useEffect(() => {
+    setImgError(false);
+  }, [src]);
 
   if (src && !imgError) {
     return (

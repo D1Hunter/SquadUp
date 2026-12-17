@@ -1,5 +1,5 @@
 import { useState, type SubmitEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AlertCircle, Loader2, Lock, Mail, User, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ApiError } from '../api/client';
@@ -7,6 +7,10 @@ import { ApiError } from '../api/client';
 export function RegisterPage() {
   const { register } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const from =
+    (location.state as { from?: { pathname?: string } } | null)?.from
+      ?.pathname || '/';
 
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
@@ -21,7 +25,7 @@ export function RegisterPage() {
 
     try {
       await register(username.trim(), email.trim(), password);
-      navigate('/', { replace: true });
+      navigate(from, { replace: true });
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.message);

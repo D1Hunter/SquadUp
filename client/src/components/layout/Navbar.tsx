@@ -8,11 +8,13 @@ import {
   Menu,
   Plus,
   UserPlus,
+  Users,
   X,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { UserAvatar } from '../common/UserAvatar';
+import { NotificationsDropdown } from '../notifications/NotificationsDropdown';
 
 export function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
@@ -54,15 +56,21 @@ export function Navbar() {
               Карта івентів
             </NavLink>
             {isAuthenticated && (
-              <NavLink to="/events/my" className={navLinkClass}>
-                <CalendarHeart className="h-4 w-4" />
-                Мої івенти
-              </NavLink>
+              <>
+                <NavLink to="/events/my" className={navLinkClass}>
+                  <CalendarHeart className="h-4 w-4" />
+                  Мої івенти
+                </NavLink>
+                <NavLink to="/groups" className={navLinkClass}>
+                  <Users className="h-4 w-4" />
+                  Групи
+                </NavLink>
+              </>
             )}
           </nav>
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
           {isAuthenticated && user ? (
             <>
               <Link
@@ -73,7 +81,13 @@ export function Navbar() {
                 Створити івент
               </Link>
 
-              <div className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-1.5">
+              <NotificationsDropdown />
+
+              <Link
+                to="/profile"
+                title="Мій профіль"
+                className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-1.5 transition hover:border-indigo-500/40 hover:bg-slate-900"
+              >
                 <UserAvatar
                   avatarUrl={user.avatarUrl}
                   username={user.username}
@@ -82,7 +96,7 @@ export function Navbar() {
                 <span className="max-w-[120px] truncate text-sm font-medium text-slate-200">
                   {user.username}
                 </span>
-              </div>
+              </Link>
 
               <button
                 type="button"
@@ -113,14 +127,17 @@ export function Navbar() {
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg p-2 text-slate-300 hover:bg-slate-800 hover:text-white md:hidden"
-          aria-label="Меню"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          {isAuthenticated && <NotificationsDropdown />}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center rounded-lg p-2 text-slate-300 hover:bg-slate-800 hover:text-white"
+            aria-label="Меню"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
@@ -145,6 +162,14 @@ export function Navbar() {
                   <CalendarHeart className="h-4 w-4" />
                   Мої івенти
                 </NavLink>
+                <NavLink
+                  to="/groups"
+                  className={navLinkClass}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <Users className="h-4 w-4" />
+                  Групи
+                </NavLink>
                 <Link
                   to="/events/new"
                   onClick={() => setMobileOpen(false)}
@@ -153,21 +178,30 @@ export function Navbar() {
                   <Plus className="h-4 w-4" />
                   Створити івент
                 </Link>
-                <div className="mt-2 flex items-center justify-between border-t border-slate-800 pt-3">
-                  <div className="flex min-w-0 items-center gap-2">
+                <div className="mt-2 flex items-center justify-between gap-2 border-t border-slate-800 pt-3">
+                  <Link
+                    to="/profile"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-w-0 flex-1 items-center gap-2 rounded-lg p-1 hover:bg-slate-900"
+                  >
                     <UserAvatar
                       avatarUrl={user?.avatarUrl}
                       username={user?.username}
                       size="sm"
                     />
-                    <span className="truncate text-sm text-slate-300">
-                      {user?.username} ({user?.email})
-                    </span>
-                  </div>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-white">
+                        {user?.username}
+                      </p>
+                      <p className="truncate text-xs text-slate-400">
+                        Редагувати профіль
+                      </p>
+                    </div>
+                  </Link>
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-rose-400 hover:bg-rose-500/10"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-rose-400 hover:bg-rose-500/10"
                   >
                     <LogOut className="h-4 w-4" />
                     Вийти
